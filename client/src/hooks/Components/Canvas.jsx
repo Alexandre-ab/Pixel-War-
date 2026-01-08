@@ -21,19 +21,37 @@ function Canvas({pixels,onDraw}) {
     }, [pixels]);
    
     const handleClick = (event) => {
-        const rect = canvasRef.current.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+        const canvas = canvasRef.current;
+        const rect = canvas.getBoundingClientRect();
+        
+        // Calculer le ratio entre la taille CSS et la taille réelle
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        
+        // Ajuster les coordonnées en fonction du ratio et centrer le pixel (10x10)
+        const x = Math.floor((event.clientX - rect.left) * scaleX - 5);
+        const y = Math.floor((event.clientY - rect.top) * scaleY - 5);
+        
         onDraw(x, y, 'red');
     };
     return (
-        <canvas 
-          ref={canvasRef} 
-          width={500} 
-          height={500}
-          onClick={handleClick}
-          style={{ border: '1px solid black', cursor: 'crosshair' }}
-        />
+        <div style={{ marginBottom: '24px' }}>
+            <canvas 
+              ref={canvasRef} 
+              width={500} 
+              height={500}
+              onClick={handleClick}
+              style={{ 
+                border: '1px solid #d1d5db',
+                cursor: 'crosshair',
+                borderRadius: '8px',
+                display: 'block',
+                width: '100%',
+                height: 'auto',
+                backgroundColor: 'white'
+              }}
+            />
+        </div>
       );
 }
 

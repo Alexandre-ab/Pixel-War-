@@ -27,7 +27,7 @@ wss.on('connection', (ws) => {
 
              const chatData = {
                 message: data.message,
-                username: 'User'
+                username: data.username
              };
          
             wss.clients.forEach(client => {

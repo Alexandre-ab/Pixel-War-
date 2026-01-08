@@ -105,15 +105,15 @@ function useWebSocket(url) {
     sendMessage('erase', { id });
   }, [sendMessage]);
   
-  const sendChat = useCallback((message) => {
+  const sendChat = useCallback((message, username) => {
     // Afficher immédiatement dans votre propre chat
      setMessages(prev => [...prev, { 
-         username: 'User', 
+         username: username, 
          message: message 
      }]);
     
     // Envoyer aux autres clients
-    sendMessage('chat', { message });
+    sendMessage('chat', { message, username });
 }, [sendMessage]);
   
   const sendLogin = useCallback((username) => {

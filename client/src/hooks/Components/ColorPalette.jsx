@@ -17,31 +17,40 @@ const colors = [
     ];
     return (
         <div style={{ 
-            display: 'flex', 
-            gap: '5px', 
-            padding: '10px',
-            backgroundColor: '#f0f0f0',
-            borderRadius: '5px',
-            marginBottom: '10px'
+            marginBottom: '24px'
         }}>
-            <span style={{ marginRight: '10px', fontWeight: 'bold' }}>
-                Couleur :
-            </span>
-            {colors.map(color => (
-                <div
-                    key={color}
-                    onClick={() => onColorSelect(color)}
-                    style={{
-                        width: '30px',
-                        height: '30px',
-                        backgroundColor: color,
-                        border: selectedColor === color ? '3px solid black' : '1px solid gray',
-                        cursor: 'pointer',
-                        borderRadius: '3px'
-                    }}
-                    title={color}
-                />
-            ))}
+            <label style={{ 
+                display: 'block',
+                marginBottom: '12px',
+                fontSize: '0.9em',
+                fontWeight: '500',
+                color: '#374151'
+            }}>
+                Palette de couleurs
+            </label>
+            <div style={{
+                display: 'flex',
+                gap: '8px',
+                flexWrap: 'wrap'
+            }}>
+                {colors.map(color => (
+                    <div
+                        key={color}
+                        onClick={() => onColorSelect(color)}
+                        style={{
+                            width: '36px',
+                            height: '36px',
+                            backgroundColor: color,
+                            border: selectedColor === color ? '2px solid #2c3e50' : '1px solid #d1d5db',
+                            cursor: 'pointer',
+                            borderRadius: '6px',
+                            transition: 'all 0.15s ease',
+                            boxShadow: selectedColor === color ? '0 0 0 3px rgba(44, 62, 80, 0.1)' : 'none'
+                        }}
+                        title={color}
+                    />
+                ))}
+            </div>
         </div>
     )
 }
